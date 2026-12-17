@@ -1,0 +1,29 @@
+backend:
+  name: github
+  repo: WesRodrigues/loja-veiculos-demo
+  branch: main
+locale: pt-BR
+media_folder: imagens
+public_folder: /imagens
+collections:
+  - name: estoque
+    label: Estoque de veículos
+    files:
+      - name: catalogo
+        label: Catálogo
+        file: veiculos.json
+        fields:
+          - name: veiculos
+            label: Veículos
+            widget: list
+            fields:
+              - {name: modelo, label: Marca e modelo, widget: string}
+              - {name: ano, label: Ano, widget: number, value_type: int}
+              - {name: km, label: Quilometragem, widget: number, value_type: int}
+              - {name: preco, label: Preço em reais, widget: number, value_type: float}
+              - {name: descricao, label: Descrição, widget: text, required: false}
+              - {name: situacao, label: Situação, widget: select, options: [Disponível, Reservado, Vendido], default: Disponível}
+              - name: fotos
+                label: Fotografias
+                widget: list
+                field: {name: foto, label: Foto, widget: image}
